@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>smz warriors</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ══ SITE NAV ══ -->
+<nav class="site-nav">
+  <div class="nav-logo" onclick="showScreen('splash')">TopUp<span>Arena</span></div>
+  <ul class="nav-links">
+    <li><a onclick="showScreen('home')" id="nav-home" class="active">Home</a></li>
+    <li><a onclick="showScreen('games')" id="nav-games">Games</a></li>
+    <li><a onclick="showScreen('history')" id="nav-history">Orders</a></li>
+    <li><a onclick="showScreen('profile')" id="nav-profile">Profile</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="nav-cta" onclick="showScreen('login')">Login / Register</button>
+    <div class="hamburger" id="hamburger" onclick="toggleMobileNav()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile nav drawer -->
+<div class="mobile-nav-drawer" id="mobileNavDrawer">
+  <a onclick="showScreen('home');closeMobileNav()">🏠 Home</a>
+  <a onclick="showScreen('games');closeMobileNav()">🎮 Games</a>
+  <a onclick="showScreen('history');closeMobileNav()">📋 Orders</a>
+  <a onclick="showScreen('profile');closeMobileNav()">👤 Profile</a>
+  <a onclick="showScreen('login');closeMobileNav()" style="color:var(--orange);">Login / Register</a>
+</div>
+
+<!-- ══ SCREEN TABS ══ -->
+<div class="screens-nav" id="screensNav">
+  <div class="screen-tab active" onclick="switchScreen(this,'splash')">1. Splash</div>
+  <div class="screen-tab" onclick="switchScreen(this,'login')">2. Login</div>
+  <div class="screen-tab" onclick="switchScreen(this,'register')">3. Register</div>
+  <div class="screen-tab" onclick="switchScreen(this,'home')">4. Home</div>
+  <div class="screen-tab" onclick="switchScreen(this,'games')">5. Games</div>
+  <div class="screen-tab" onclick="switchScreen(this,'topup')">6. Top-Up</div>
+  <div class="screen-tab" onclick="switchScreen(this,'packages')">7. Packages</div>
+  <div class="screen-tab" onclick="switchScreen(this,'payment')">8. Payment</div>
+  <div class="screen-tab" onclick="switchScreen(this,'order')">9. Summary</div>
+  <div class="screen-tab" onclick="switchScreen(this,'success')">10. Success</div>
+  <div class="screen-tab" onclick="switchScreen(this,'history')">11. History</div>
+  <div class="screen-tab" onclick="switchScreen(this,'profile')">12. Profile</div>
+</div>
+
+
+<!-- ════════════════════════════════════
+     SCREEN 1 – SPLASH
+════════════════════════════════════ -->
+<div class="screen active" id="screen-splash">
+<div class="preview-wrapper">
+  <div class="mobile-frame">
+    <div class="phone-notch"></div>
+    <div class="phone-content" style="background:#080810;display:flex;flex-direction:column;align-items:center;justify-content:center;height:776px;padding:2rem;text-align:center;">
+      <!-- Logo -->
+      <div style="width:100px;height:100px;border-radius:24px;background:linear-gradient(135deg,#001F2E,#003D5C);border:2px solid rgba(0,212,255,.4);display:flex;align-items:center;justify-content:center;margin-bottom:2rem;box-shadow:0 0 40px rgba(0,212,255,.18);animation:float 3s ease-in-out infinite;">
+        <svg width="52" height="52" viewBox="0 0 52 52" fill="none">
+          <path d="M26 6L46 17V35L26 46L6 35V17L26 6Z" stroke="#00D4FF" stroke-width="2" fill="rgba(0,212,255,.08)"/>
+          <path d="M18 26H34M26 18V34" stroke="#FF6B1A" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div style="font-family:var(--font-display);font-size:2rem;font-weight:900;color:var(--text);letter-spacing:.05em;line-height:1.1;animation:fadeSlideIn .5s ease both;">
+        TOP<span style="color:var(--blue)">UP</span><br>
+        <span style="color:var(--orange);font-size:1.5rem;">ARENA</span>
+      </div>
+      <p style="color:var(--text2);font-size:.8rem;margin-top:.75rem;letter-spacing:.08em;animation:fadeSlideIn .5s .15s ease both;">
+        INSTANT GAME TOP-UPS
+      </p>
+      <!-- Dots -->
+      <div style="margin-top:2.5rem;display:flex;gap:.5rem;animation:fadeSlideIn .5s .3s ease both;">
+        <span style="width:8px;height:8px;border-radius:50%;background:var(--blue);box-shadow:0 0 6px var(--blue);"></span>
+        <span style="width:8px;height:8px;border-radius:50%;background:var(--bg3);border:1px solid var(--border2);"></span>
+        <span style="width:8px;height:8px;border-radius:50%;background:var(--bg3);border:1px solid var(--border2);"></span>
+      </div>
+      <div style="margin-top:auto;width:100%;animation:fadeSlideIn .5s .45s ease both;">
+        <button class="ph-btn ph-btn-primary" style="margin-bottom:.75rem;" onclick="showScreen('register')">GET STARTED</button>
+        <button class="ph-btn ph-btn-ghost" onclick="showScreen('login')">I HAVE AN ACCOUNT</button>
+      </div>
+    </div>
+  </div>
+  </div>
+</div>
+</div>
+
+
+<!-- ════════════════════════════════════
+     SCREEN 2 – LOGIN
+════════════════════════════════════ -->
+<div class="screen" id="screen-login">
+<div class="preview-wrapper">
+  <div class="mobile-frame">
+    <div class="phone-notch"></div>
+    <div class="phone-content" style="background:var(--bg);padding:1.5rem 1.25rem 1.25rem;">
+      <div class="ph-statusbar" style="padding:.4rem 0;margin-bottom:1.5rem;"><span>9:41</span><span>●●●</span></div>
+      <div style="text-align:center;margin-bottom:2rem;">
+        <div style="font-family:var(--font-display);font-size:1.5rem;font-weight:700;color:var(--blue);">WELCOME BACK</div>
+        <p style="font-size:.8rem;color:var(--text2);margin-top:.25rem;">Login to your account</p>
+      </div>
+      <!-- Social -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:1.5rem;">
+        <button style="background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:.6rem;color:var(--text);font-size:.73rem;font-family:var(--font-body);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.4rem;transition:all .2s;" onmouseover="this.style.borderColor='rgba(0,212,255,.4)'" onmouseout="this.style.borderColor='rgba(0,212,255,.15)'">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 010 20M12 2a15 15 0 000 20"/></svg>Google
+        </button>
+        <button style="background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:.6rem;color:var(--text);font-size:.73rem;font-family:var(--font-body);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.4rem;transition:all .2s;" onmouseover="this.style.borderColor='rgba(0,212,255,.4)'" onmouseout="this.style.borderColor='rgba(0,212,255,.15)'">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>Facebook
+        </button>
+      </div>
+      <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1.25rem;">
+        <div style="flex:1;height:1px;background:var(--border);"></div>
+        <span style="font-size:.68rem;color:var(--text3);">OR</span>
+        <div style="flex:1;height:1px;background:var(--border);"></div>
+      </div>
+      <div class="ph-input-group">
+        <div class="ph-label">Email / Username</div>
+        <input class="ph-input" type="email" placeholder="your@email.com">
+      </div>
+      <div class="ph-input-group" style="margin-bottom:.5rem;">
+        <div class="ph-label">Password</div>
+        <input class="ph-input" type="password" placeholder="••••••••">
+      </div>
+      <div style="text-align:right;margin-bottom:1.5rem;">
+        <span style="font-size:.73rem;color:var(--blue);cursor:pointer;">Forgot password?</span>
+      </div>
+      <button class="ph-btn ph-btn-primary" style="margin-bottom:.75rem;" onclick="showScreen('home')">LOGIN</button>
+      <p style="text-align:center;font-size:.73rem;color:var(--text2);">
+        Don't have an account? <span style="color:var(--blue);cursor:pointer;" onclick="showScreen('register')">Sign Up</span>
+      </p>
+    </div>
+  </div>
+  </div>
+</div>
+</div>
+
+
+<!-- ════════════════════════════════════
+     SCREEN 3 – REGISTER
+════════════════════════════════════ -->
+<div class="screen" id="screen-register">
+<div class="preview-wrapper">
+  <div class="mobile-frame">
+    <div class="phone-notch"></div>
+    <div class="phone-content" style="background:var(--bg);padding:1.25rem;">
+      <div class="ph-statusbar" style="padding:.4rem 0;margin-bottom:1rem;"></div>
+      <div style="text-align:center;margin-bottom:1.5rem;">
+        <div style="font-family:var(--font-display);font-size:1.3rem;font-weight:700;color:var(--blue);">CREATE ACCOUNT</div>
+        <p style="font-size:.76rem;color:var(--text2);margin-top:.2rem;">Join millions of gamers</p>
+      </div>
+      <div class="ph-input-group"><div class="ph-label">Full Name</div><input class="ph-input" type="text" placeholder="John Gamer"></div>
+      <div class="ph-input-group"><div class="ph-label">Email Address</div><input class="ph-input" type="email" placeholder="john@email.com"></div>
+      <div class="ph-input-group">
+        <div class="ph-label">Phone Number</div>
+        <div style="display:flex;gap:.5rem;">
+          <select class="ph-input" style="width:90px;flex-shrink:0;"><option>+977</option><option>+91</option><option>+1</option></select>
+          <input class="ph-input" type="tel" placeholder="9800000000">
+        </div>
+      </div>
+      <div class="ph-input-group"><div class="ph-label">Password</div><input class="ph-input" type="password" placeholder="Min. 8 characters"></div>
+      <div class="ph-input-group"><div class="ph-label">Confirm Password</div><input class="ph-input" type="password" placeholder="Re-enter password"></div>
+      <!-- Password strength -->
+      <div style="margin-bottom:1rem;">
+        <div style="display:flex;gap:3px;margin-bottom:4px;">
+          <div style="flex:1;height:3px;border-radius:2px;background:var(--green);transition:background .3s;"></div>
+          <div style="flex:1;height:3px;border-radius:2px;background:var(--green);"></div>
+          <div style="flex:1;height:3px;border-radius:2px;background:var(--yellow);"></div>
+          <div style="flex:1;height:3px;border-radius:2px;background:var(--border);"></div>
+        </div>
+        <div style="font-size:.63rem;color:var(--yellow);">Medium strength — add symbols</div>
+      </div>
+      <!-- Terms -->
+      <div style="display:flex;align-items:flex-start;gap:.5rem;margin-bottom:1.25rem;">
+        <div style="width:16px;height:16px;border-radius:3px;background:var(--blue);flex-shrink:0;margin-top:2px;display:flex;align-items:center;justify-content:center;">
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2 2 4-4" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <p style="font-size:.7rem;color:var(--text2);">I agree to the <span style="color:var(--blue);">Terms of Service</span> and <span style="color:var(--blue);">Privacy Policy</span></p>
+      </div>
+      <button class="ph-btn ph-btn-orange" onclick="showScreen('home')">CREATE ACCOUNT</button>
+      <p style="text-align:center;font-size:.73rem;color:var(--text2);margin-top:.75rem;">
+        Already have an account? <span style="color:var(--blue);cursor:pointer;" onclick="showScreen('login')">Login</span>
+      </p>
+    </div>
+  </div>
+  </div>
+</div>
+</div>
+
+
+<!-- ════════════════════════════════════
+     SCREEN 4 – HOME DASHBOARD
+════════════════════════════════════ -->
+<div class="screen" id="screen-home">
+<div class="preview-wrapper">
+  <div class="mobile-frame">
+    <div class="phone-notch"></div>
+    <div class="phone-content" style="background:var(--bg);">
+      <!-- Header -->
+      <div style="padding:.75rem 1.25rem 0;display:flex;justify-content:space-between;align-items:center;">
+        <div>
+          <div style="font-size:.68rem;color:var(--text3);">Good evening,</div>
+          <div style="font-family:var(--font-display);font-size:.93rem;font-weight:700;color:var(--text);">PLAYER01 👾</div>
+        </div>
+        <div style="display:flex;gap:.5rem;">
+          <div style="width:36px;height:36px;background:var(--bg3);border-radius:8px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;" onmouseover="this.style.borderColor='var(--border2)'" onmouseout="this.style.borderColor='var(--border)'">
+            <svg width="18" height="18" fill="none" stroke="var(--text2)" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          </div>
+          <div class="avatar" style="width:36px;height:36px;font-size:.78rem;cursor:pointer;">P</div>
+        </div>
+      </div>
+      <!-- Wallet card -->
+      <div style="margin:.75rem 1.25rem;background:linear-gradient(135deg,#001A2E,#002040);border:1px solid rgba(0,212,255,.25);border-radius:var(--radius);padding:1rem;position:relative;overflow:hidden;">
+        <div style="position:absolute;top:-20px;right:-20px;width:100px;height:100px;background:radial-gradient(circle,rgba(0,212,255,.1) 0%,transparent 70%);border-radius:50%;pointer-events:none;"></div>
+        <div style="font-size:.68rem;color:var(--text3);margin-bottom:.3rem;">WALLET BALANCE</div>
+        <div style="font-family:var(--font-display);font-size:1.8rem;font-weight:700;color:var(--blue);">NPR 1,250<span style="font-size:.88rem;color:var(--text2);">.00</span></div>
+        <div style="display:flex;gap:.5rem;margin-top:.75rem;">
+          <button style="flex:1;background:var(--blue);color:#000;border:none;border-radius:6px;padding:.4rem;font-size:.68rem;font-weight:600;font-family:var(--font-display);cursor:pointer;transition:all .2s;" onclick="showScreen('topup')" onmouseover="this.style.background='var(--blue2)'" onmouseout="this.style.background='var(--blue)'">TOP UP</button>
+          <button style="flex:1;background:transparent;color:var(--blue);border:1px solid rgba(0,212,255,.3);border-radius:6px;padding:.4rem;font-size:.68rem;font-weight:600;font-family:var(--font-display);cursor:pointer;transition:all .2s;" onclick="showScreen('history')">HISTORY</button>
+        </div>
+      </div>
+      <!-- Promo banner -->
+      <div style="margin:0 1.25rem;background:linear-gradient(135deg,#1A0A00,#2A1000);border:1px solid rgba(255,107,26,.25);border-radius:var(--radius);padding:.82rem;display:flex;align-items:center;justify-content:space-between;cursor:pointer;transition:all .2s;" onmouseover="this.style.borderColor='rgba(255,107,26,.5)'" onmouseout="this.style.borderColor='rgba(255,107,26,.25)'">
+        <div>
+          <div style="font-size:.63rem;color:var(--orange);font-weight:700;text-transform:uppercase;letter-spacing:.1em;">🔥 Limited Offer</div>
+          <div style="font-size:.83rem;font-weight:600;color:var(--text);margin-top:.2rem;">10% Bonus Diamonds</div>
+          <div style="font-size:.68rem;color:var(--text2);">On all Free Fire top-ups</div>
+        </div>
+        <button style="background:var(--orange);color:#fff;border:none;border-radius:6px;padding:.4rem .72rem;font-size:.68rem;font-weight:600;font-family:var(--font-display);cursor:pointer;" onclick="showScreen('topup')">GRAB</button>
+      </div>
+      <!-- Popular games -->
+      <div class="ph-section-title" style="margin-top:1.25rem;">POPULAR GAMES</div>
+      <div style="padding:0 1.25rem;display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-bottom:.75rem;">
+        <div class="game-card" onclick="showScreen('topup')">
+          <div class="game-card-color" style="background:linear-gradient(135deg,#FF4500,#8B0000);"></div>
+          <div class="game-card-info"><div class="game-card-name">Free Fire</div><div class="game-card-tag">Diamonds</div></div>
+          <div class="game-card-badge">HOT</div>
+        </div>
+        <div class="game-card" onclick="showScreen('topup')">
+          <div class="game-card-color" style="background:linear-gradient(135deg,#1a3a6b,#0d1f3c);"></div>
+          <div class="game-card-info"><div class="game-card-name">PUBG</div><div class="game-card-tag">UC</div></div>
+        </div>
+        <div class="game-card" onclick="showScreen('topup')">
+          <div class="game-card-color" style="background:linear-gradient(135deg,#4a1080,#200040);"></div>
+          <div class="game-card-info"><div class="game-card-name">MLBB</div><div class="game-card-tag">Diamonds</div></div>
+        </div>
+        <div class="game-card" onclick="showScreen('topup')">
+          <div class="game-card-color" style="background:linear-gradient(135deg,#006400,#004000);"></div>
+          <div class="game-card-info"><div class="game-card-name">CoC</div><div class="game-card-tag">Gems</div></div>
+        </div>
+        <div class="game-card" onclick="showScreen('topup')">
+          <div class="game-card-color" style="background:linear-gradient(135deg,#8B4513,#4a2000);"></div>
+          <div class="game-card-info"><div class="game-card-name">Clash R.</div><div class="game-card-tag">Gems</div></div>
+        </div>
+        <div class="game-card" onclick="showScreen('topup')">
+          <div class="game-card-color" style="background:linear-gradient(135deg,#1a1a2e,#0d0d1a);"></div>
+          <div class="game-card-info"><div class="game-card-name">CoD</div><div class="game-card-tag">CP</div></div>
+        </div>
+      </div>
+      <!-- Recent orders -->
+      <div class="ph-section-title">RECENT ORDERS</div>
+      <div style="margin:0 1.25rem .5rem;">
+        <div style="background:var(--card);border-radius:var(--radius2);border:1px solid var(--border);padding:.72rem;display:flex;align-items:center;gap:.72rem;cursor:pointer;transition:all .2s;" onclick="showScreen('history')" onmouseover="this.style.borderColor='var(--border2)'" onmouseout="this.style.borderColor='var(--border)'">
+          <div style="width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,#FF4500,#8B0000);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.68rem;font-weight:700;color:#fff;">FF</div>
+          <div style="flex:1;"><div style="font-size:.78rem;font-weight:500;color:var(--text);">Free Fire — 310 Diamonds</div><div style="font-size:.66rem;color:var(--text3);">Jun 10, 2026</div></div>
+          <span class="ph-tag ph-tag-green">Done</span>
+        </div>
+      </div>
+      <div style="height:.75rem;"></div>
+      <!-- Bottom nav -->
+      <div class="ph-bottom-nav">
+        <div class="ph-nav-item active" onclick="showScreen('home')">
+          <svg class="ph-nav-icon" fill="none" stroke="var(--blue)" stroke-width="2" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          <span class="ph-nav-label" style="color:var(--blue);">Home</span>
+        </div>
+        <div class="ph-nav-item" onclick="showScreen('games')">
+          <svg class="ph-nav-icon" fill="none" stroke="var(--text3)" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          <span class="ph-nav-label">Games</span>
+        </div>
+        <div class="ph-nav-item" onclick="showScreen('history')">
+          <svg class="ph-nav-icon" fill="none" stroke="var(--text3)" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          <span class="ph-nav-label">Orders</span>
+        </div>
+        <div class="ph-nav-item" onclick="showScreen('profile')">
+          <svg class="ph-nav-icon" fill="none" stroke="var(--text3)" stroke-width="2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span class="ph-nav-label">Profile</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</div>
+</div>
+
+
+<!-- ════════════════════════════════════
+     SCREEN 5 – GAMES LIST
+════════════════════════════════════ -->
+<div class="screen" id="screen-games">
+<div class="preview-wrapper">
+  <div class="mobile-frame">
+    <div class="phone-notch"></div>
+    <div class="phone-content" style="background:var(--bg);">
+      <div class="ph-header">
+        <div class="ph-header-title">ALL GAMES</div>
+        <div style="width:32px;height:32px;background:var(--bg3);border-radius:8px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;">
+          <svg width="16" height="16" fill="none" stroke="var(--text2)" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        </div>
+      </div>
+      <div style="padding:.72rem 1.25rem;">
+        <input class="ph-input" type="text" placeholder="🔍  Search games..." style="border-color:rgba(0,212,255,.2);">
+      </div>
+      <!-- Filter chips -->
+      <div style="display:flex;gap:.4rem;padding:0 1.25rem;overflow-x:auto;margin-bottom:.75rem;scrollbar-width:none;">
+        <span style="padding:.28rem .88rem;background:var(--blue);color:#000;border-radius:20px;font-size:.68rem;font-weight:600;white-space:nowrap;cursor:pointer;flex-shrink:0;">All</span>
+        <span style="padding:.28rem .88rem;background:var(--bg3);color:var(--text2);border-radius:20px;font-size:.68rem;font-weight:500;white-space:nowrap;cursor:pointer;border:1px solid var(--border);flex-shrink:0;">Battle</span>
+        <span style="padding:.28rem .88rem;background:var(--bg3);color:var(--text2);border-radius:20px;font-size:.68rem;font-weight:500;white-space:nowrap;cursor:pointer;border:1px solid var(--border);flex-shrink:0;">Strategy</span>
+        <span style="padding:.28rem .88rem;background:var(--bg3);color:var(--text2);border-radius:20px;font-size:.68rem;font-weight:500;white-space:nowrap;cursor:pointer;border:1px solid var(--border);flex-shrink:0;">MOBA</span>
+        <span style="padding:.28rem .88rem;background:var(--bg3);color:var(--text2);border-radius:20px;font-size:.68rem;font-weight:500;white-space:nowrap;cursor:pointer;border:1px solid var(--border);flex-shrink:0;">RPG</span>
+      </div>
+      <!-- Game rows -->
+      <div style="padding:0 1.25rem;display:flex;flex-direction:column;gap:.55rem;">
+        <div style="background:var(--card);border-radius:var(--radius2);border:1px solid var(--border);padding:.72rem;display:flex;align-items:center;gap:.82rem;cursor:pointer;transition:all .2s;" onclick="showScreen('topup')" onmouseover="this.style.borderColor='rgba(0,212,255,.3)'" onmouseout="this.style.borderColor='var(--border)'">
+          <div style="width:52px;height:52px;border-radius:10px;background:linear-gradient(135deg,#FF4500,#8B0000);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;font-family:var(--font-display);font-size:.73rem;">FF</div>
+          <div style="flex:1;"><div style="font-size:.83rem;font-weight:600;color:var(--text);">Free Fire</div><div style="font-size:.68rem;color:var(--text3);">Diamonds · Battle Royale</div></div>
+          <div style="text-align:right;"><div style="font-size:.73rem;color:var(--orange);font-weight:600;">From NPR 99</div><span class="ph-tag ph-tag-orange" style="margin-top:2px;display:block;">POPULAR</span></div>
+        </div>
+        <div style="background:var(--card);border-radius:var(--radius2);border:1px solid var(--border);padding:.72rem;display:flex;align-items:center;gap:.82rem;cursor:pointer;transition:all .2s;" onclick="showScreen('topup')" onmouseover="this.style.borderColor='rgba(0,212,255,.3)'" onmouseout="this.style.borderColor='var(--border)'">
+          <div style="width:52px;height:52px;border-radius:10px;background:linear-gradient(135deg,#1a3a6b,#0d1f3c);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;font-family:var(--font-display);font-size:.68rem;">PUBG</div>
+          <div style="flex:1;"><div style="font-size:.83rem;font-weight:600;color:var(--text);">PUBG Mobile</div><div style="font-size:.68rem;color:var(--text3);">UC · Battle Royale</div></div>
+          <div style="text-align:right;"><div style="font-size:.73rem;color:var(--orange);font-weight:600;">From NPR 149</div></div>
+        </div>
+        <div style="background:var(--card);border-radius:var(--radius2);border:1px solid var(--border);padding:.72rem;display:flex;align-items:center;gap:.82rem;cursor:pointer;transition:all .2s;" onclick="showScreen('topup')" onmouseover="this.style.borderColor='rgba(0,212,255,.3)'" onmouseout="this.style.borderColor='var(--border)'">
+          <div style="width:52px;height:52px;border-radius:10px;background:linear-gradient(135deg,#4a1080,#200040);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;font-family:var(--font-display);font-size:.68rem;">ML</div>
+          <div style="flex:1;"><div style="font-size:.83rem;font-weight:600;color:var(--text);">Mobile Legends: BB</div><div style="font-size:.68rem;color:var(--text3);">Diamonds · MOBA</div></div>
+          <div style="text-align:right;"><div style="font-size:.73rem;color:var(--orange);font-weight:600;">From NPR 85</div></div>
+        </div>
+        <div style="background:var(--card);border-radius:var(--radius2);border:1px solid var(--border);padding:.72rem;display:flex;align-items:center;gap:.82rem;cursor:pointer;transition:all .2s;" onclick="showScreen('topup')" onmouseover="this.style.borderColor='rgba(0,212,255,.3)'" onmouseout="this.style.borderColor='var(--border)'">
+          <div style="width:52px;height:52px;border-radius:10px;background:linear-gradient(135deg,#006400,#003000);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;font-family:var(--font-display);font-size:.68rem;">CoC</div>
+          <div style="flex:1;"><div style="font-size:.83rem;font-weight:600;color:var(--text);">Clash of Clans</div><div style="font-size:.68rem;color:var(--text3);">Gems · Strategy</div></div>
+          <div style="text-align:right;"><div style="font-size:.73rem;color:var(--orange);font-weight:600;">From NPR 120</div></div>
+        </div>
+        <div style="background:var(--card);border-radius:var(--radius2);border:1px solid var(--border);padding:.72rem;display:flex;align-items:center;gap:.82rem;cursor:pointer;transition:all .2s;" onclick="showScreen('topup')" onmouseover="this.style.borderColor='rgba(0,212,255,.3)'" onmouseout="this.style.borderColor='var(--border)'">
+          <div style="width:52px;height:52px;border-radius:10px;background:linear-gradient(135deg,#8B4513,#4a2000);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;font-family:var(--font-display);font-size:.63rem;">CR</div>
+          <div style="flex:1;"><div style="font-size:.83rem;font-weight:600;color:var(--text);">Clash Royale</div><div style="font-size:.68rem;color:var(--text3);">Gems · Strategy</div></div>
+          <div style="text-align:right;"><div style="font-size:.73rem;color:var(--orange);font-weight:600;">From NPR 110</div></div>
+        </div>
+        <div style="background:var(--card);border-radius:var(--radius2);border:1px solid var(--border);padding:.72rem;display:flex;align-items:center;gap:.82rem;cursor:pointer;transition:all .2s;" onclick="showScreen('topup')" onmouseover="this.style.borderColor='rgba(0,212,255,.3)'" onmouseout="this.style.borderColor='var(--border)'">
+          <div style="width:52px;height:52px;border-radius:10px;background:linear-gradient(135deg,#1a1a2e,#0d0d1a);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;font-family:var(--font-display);font-size:.63rem;">CoD</div>
+          <div style="flex:1;"><div style="font-size:.83rem;font-weight:600;color:var(--text);">Call of Duty Mobile</div><div style="font-size:.68rem;color:var(--text3);">CP · Shooter</div></div>
+          <div style="text-align:right;"><div style="font-size:.73rem;color:var(--orange);font-weight:600;">From NPR 99</div></div>
+        </div>
+      </div>
+      <div style="height:1rem;"></div>
+    </div>
+  </div>
+  </div>
+</div>
+</div>
+
+
+<!-- ════════════════════════════════════
+     SCREEN 6 – TOP-UP
+════════════════════════════════════ -->
+<div class="screen" id="screen-topup">
+<div class="preview-wrapper">
+  <div class="mobile-frame">
+    <div class="phone-notch"></div>
+    <div class="phone-content" style="background:var(--bg);">
+      <div class="ph-header">
+        <div class="ph-back" onclick="showScreen('games')"><svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 18l-6-6 6-6"/></svg></div>
+        <div class="ph-header-title">FREE FIRE</div>
+        <span class="ph-tag ph-tag-orange">Diamonds</span>
+      </div>
+      <!-- Game banner -->
+      <div style="width:100%;height:110px;background:linear-gradient(135deg,#FF4500,#8B0000,#4a0000);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;">
+        <div style="font-family:var(--font-display);font-size:2rem;font-weight:900;color:rgba(255,255,255,.12);letter-spacing:.1em;">FREE FIRE</div>
+        <div style="position:absolute;bottom:12px;left:1.25rem;font-size:.68rem;color:rgba(255,255,255,.55);">Enter your Player ID to proceed</div>
+      </div>
+      <div style="padding:1rem 1.25rem;">
+        <!-- Player ID -->
+        <div style="background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius2);padding:.88rem;margin-bottom:1rem;">
+          <div class="ph-label" style="margin-bottom:.5rem;">🎮 PLAYER ID</div>
+          <input class="ph-input" type="text" placeholder="Enter your Free Fire UID" style="background:var(--bg2);margin-bottom:.5rem;">
+          <button style="background:rgba(0,212,255,.1);color:var(--blue);border:1px solid rgba(0,212,255,.25);border-radius:6px;padding:.35rem .72rem;font-size:.7rem;font-weight:600;font-family:var(--font-body);cursor:pointer;width:100%;transition:all .2s;" onmouseover="this.style.background='rgba(0,212,255,.18)'" onmouseout="this.style.background='rgba(0,212,255,.1)'">VERIFY PLAYER ID →</button>
+        </div>
+        <!-- Verified player -->
+        <div style="background:rgba(0,255,136,.05);border:1px solid rgba(0,255,136,.2);border-radius:var(--radius2);padding:.72rem;display:flex;align-items:center;gap:.72rem;margin-bottom:1rem;">
+          <div style="width:36px;height:36px;border-radius:8px;background:linear-gradient(135deg,#FF4500,#8B0000);display:flex;align-items:center;justify-content:center;font-size:.9rem;">🦊</div>
+          <div><div style="font-size:.8rem;font-weight:600;color:var(--text);">ProGamer2077</div><div style="font-size:.66rem;color:var(--green);">✓ Verified · Level 87</div></div>
+        </div>
+        <!-- Current balance -->
+        <div style="display:flex;align-items:center;justify-content:space-between;background:var(--bg3);border-radius:var(--radius2);border:1px solid var(--border);padding:.72rem;margin-bottom:1rem;">
+          <div style="font-size:.76rem;color:var(--text2);">Current Balance</div>
+          <div style="font-family:var(--font-display);font-size:.88rem;color:var(--blue);font-weight:700;">💎 1,200</div>
+        </div>
+        <button class="ph-btn ph-btn-primary" onclick="showScreen('packages')">SELECT DIAMONDS →</button>
+      </div>
+    </div>
+  </div>
+  </div>
+</div>
+</div>
+
+
+<!-- ════════════════════════════════════
+     SCREEN 7 – PACKAGES
+════════════════════════════════════ -->
+<div class="screen" id="screen-packages">
+<div class="preview-wrapper">
+  <div class="mobile-frame">
+    <div class="phone-notch"></div>
+    <div class="phone-content" style="background:var(--bg);">
+      <div class="ph-header">
+        <div class="ph-back" onclick="showScreen('topup')"><svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 18l-6-6 6-6"/></svg></div>
+        <div class="ph-header-title">SELECT PACKAGE</div>
+        <span class="ph-tag ph-tag-blue">FF</span>
+      </div>
+      <!-- Player strip -->
+      <div style="padding:.72rem 1.25rem;display:flex;align-items:center;gap:.72rem;background:var(--bg2);border-bottom:1px solid var(--border);">
+        <div style="width:28px;height:28px;border-radius:6px;background:linear-gradient(135deg,#FF4500,#8B0000);display:flex;align-items:center;justify-content:center;font-size:.7rem;">🦊</div>
+        <div style="font-size:.78rem;color:var(--text);">ProGamer2077</div>
+        <span class="ph-tag ph-tag-green" style="margin-left:auto;">Verified</span>
+      </div>
+      <div style="padding:.9rem 1.25rem;">
+        <div style="font-size:.73rem;color:var(--text2);margin-bottom:.88rem;">Choose a diamond package:</div>
+        <div class="pkg-grid">
+          <div class="pkg-card" onclick="selectPkg(this)"><div class="pkg-amount">💎 100</div><div class="pkg-unit">Diamonds</div><div class="pkg-price">NPR 99</div></div>
+          <div class="pkg-card" onclick="selectPkg(this)"><div class="pkg-amount">💎 310</div><div class="pkg-unit">Diamonds</div><div class="pkg-price">NPR 299</div></div>
+          <div class="pkg-card popular selected" onclick="selectPkg(this)"><div class="pkg-badge">BEST VALUE</div><div class="pkg-amount">💎 520</div><div class="pkg-unit">Diamonds</div><div class="pkg-price">NPR 499</div></div>
+          <div class="pkg-card" onclick="selectPkg(this)"><div class="pkg-amount">💎 1,060</div><div class="pkg-unit">Diamonds</div><div class="pkg-price">NPR 999</div></div>
+          <div class="pkg-card" onclick="selectPkg(this)"><div class="pkg-amount">💎 2,180</div><div class="pkg-unit">Diamonds</div><div class="pkg-price">NPR 1,999</div></div>
+          <div class="pkg-card" onclick="selectPkg(this)"><div class="pkg-amount">💎 5,600</div><div class="pkg-unit">Diamonds</div><div class="pkg-price">NPR 4,999</div></div>
+        </div>
+        <!-- Weekly pass -->
+        <div style="margin-top:.88rem;background:linear-gradient(135deg,#1a0a2e,#0d0020);border:1px solid rgba(139,92,246,.35);border-radius:var(--radius2);padding:.82rem;display:flex;align-items:center;gap:.72rem;cursor:pointer;transition:all .2s;" onmouseover="this.style.borderColor='rgba(139,92,246,.6)'" onmouseout="this.style.borderColor='rgba(139,92,246,.35)'">
+          <div style="font-size:1.2rem;">👑</div>
+          <div style="flex:1;"><div style="font-size:.78rem;font-weight:600;color:var(--text);">Weekly Membership</div><div style="font-size:.66rem;color:var(--text2);">100 Diamonds + 22 Bonus daily</div></div>
+          <div style="font-size:.78rem;color:var(--purple);font-weight:700;">NPR 149</div>
+        </div>
+        <div style="margin-top:1rem;">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:.58rem 0;border-top:1px solid var(--border);">
+            <div style="font-size:.76rem;color:var(--text2);">Selected: 💎 520 Diamonds</div>
+            <div style="font-size:.86rem;color:var(--orange);font-weight:700;">NPR 499</div>
+          </div>
+          <button class="ph-btn ph-btn-orange" onclick="showScreen('payment')">CONTINUE TO PAYMENT →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</div>
+</div>
+
+
+<!-- ════════════════════════════════════
+     SCREEN 8 – PAYMENT
+════════════════════════════════════ -->
+<div class="screen" id="screen-payment">
+<div class="preview-wrapper">
+  <div class="mobile-frame">
+    <div class="phone-notch"></div>
+    <div class="phone-content" style="background:var(--bg);">
+      <div class="ph-header">
+        <div class="ph-back" onclick="showScreen('packages')"><svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 18l-6-6 6-6"/></svg></div>
+        <div class="ph-header-title">PAYMENT</div>
+      </div>
+      <div style="padding:1rem 1.25rem;">
+        <!-- Mini summary -->
+        <div style="background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius2);padding:.82rem;margin-bottom:1.25rem;display:flex;justify-content:space-between;align-items:center;">
+          <div><div style="font-size:.7rem;color:var(--text3);">FREE FIRE · ProGamer2077</div><div style="font-size:.86rem;font-weight:600;color:var(--text);">💎 520 Diamonds</div></div>
+          <div style="font-family:var(--font-display);font-size:.98rem;color:var(--orange);font-weight:700;">NPR 499</div>
+        </div>
+        <div style="font-size:.7rem;color:var(--text3);text-transform:uppercase;letter-spacing:.1em;font-weight:600;margin-bottom:.72rem;">Choose Payment Method</div>
+        <div style="display:flex;flex-direction:column;gap:.58rem;">
+          <!-- eSewa -->
+          <div id="pay-esewa" style="background:var(--bg3);border:2px solid var(--green);border-radius:var(--radius2);padding:.82rem;display:flex;align-items:center;gap:.72rem;cursor:pointer;transition:all .2s;" onclick="selectPayment('esewa')">
+            <div style="width:40px;height:40px;border-radius:8px;background:#00A651;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.63rem;color:#fff;flex-shrink:0;">eSewa</div>
+            <div style="flex:1;"><div style="font-size:.8rem;font-weight:600;color:var(--text);">eSewa</div><div style="font-size:.66rem;color:var(--text3);">Digital Wallet</div></div>
+            <div style="width:16px;height:16px;border-radius:50%;border:2px solid var(--green);background:var(--green);display:flex;align-items:center;justify-content:center;"><svg width="8" height="8" viewBox="0 0 8 8" fill="none"><circle cx="4" cy="4" r="3" fill="#000"/></svg></div>
+          </div>
+          <!-- Khalti -->
+          <div id="pay-khalti" style="background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius2);padding:.82rem;display:flex;align-items:center;gap:.72rem;cursor:pointer;transition:all .2s;" onclick="selectPayment('khalti')">
+            <div style="width:40px;height:40px;border-radius:8px;background:#5C2D91;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.63rem;color:#fff;flex-shrink:0;">Khalti</div>
+            <div style="flex:1;"><div style="font-size:.8rem;font-weight:600;color:var(--text);">Khalti</div><div style="font-size:.66rem;color:var(--text3);">Digital Wallet</div></div>
+            <div style="width:16px;height:16px;border-radius:50%;border:2px solid var(--border2);"></div>
+          </div>
+          <!-- Card -->
+          <div id="pay-card" style="background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius2);padding:.82rem;display:flex;align-items:center;gap:.72rem;cursor:pointer;transition:all .2s;" onclick="selectPayment('card')">
+            <div style="width:40px;height:40px;border-radius:8px;background:var(--bg4);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <svg width="22" height="16" viewBox="0 0 22 16" fill="none"><rect width="22" height="16" rx="3" fill="#1A1A2E"/><rect y="3" width="22" height="4" fill="#333"/><rect x="2" y="10" width="8" height="2" rx="1" fill="#666"/></svg>
+            </div>
+            <div style="flex:1;"><div style="font-size:.8rem;font-weight:600;color:var(--text);">Debit / Credit Card</div><div style="font-size:.66rem;color:var(--text3);">Visa, Mastercard</div></div>
+            <div style="width:16px;height:16px;border-radius:50%;border:2px solid var(--border2);"></div>
+          </div>
+          <!-- Wallet -->
+          <div id="pay-wallet" style="background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius2);padding:.82rem;display:flex;align-items:center;gap:.72rem;cursor:pointer;transition:all .2s;" onclick="selectPayment('wallet')">
+            <div style="width:40px;height:40px;border-radius:8px;background:linear-gradient(135deg,#001F2E,#003D5C);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <svg width="20" height="20" fill="none" stroke="var(--blue)" stroke-width="2" viewBox="0 0 24 24"><path d="M19 7H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/></svg>
+            </div>
+            <div style="flex:1;"><div style="font-size:.8rem;font-weight:600;color:var(--text);">App Wallet</div><div style="font-size:.66rem;color:var(--green);">Balance: NPR 1,250</div></div>
+            <div style="width:16px;height:16px;border-radius:50%;border:2px solid var(--border2);"></div>
+          </div>
+        </div>
+        <div style="margin-top:1.25rem;">
+          <button class="ph-btn ph-btn-primary" onclick="showScreen('order')">PAY NPR 499 →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</div>
+</div>
+
+
+<!-- ════════════════════════════════════
+     SCREEN 9 – ORDER SUMMARY
+════════════════════════════════════ -->
+<div class="screen" id="screen-order">
+<div class="preview-wrapper">
+  <div class="mobile-frame">
+    <div class="phone-notch"></div>
+    <div class="phone-content" style="background:var(--bg);">
+      <div class="ph-header">
+        <div class="ph-back" onclick="showScreen('payment')"><svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 18l-6-6 6-6"/></svg></div>
+        <div class="ph-header-title">ORDER SUMMARY</div>
+      </div>
+      <div style="padding:1rem 1.25rem;">
+        <div style="text-align:center;margin-bottom:1.25rem;"><div style="font-size:.76rem;color:var(--text2);">Review before confirming</div></div>
+        <!-- Summary card -->
+        <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1rem;margin-bottom:1rem;">
+          <div style="display:flex;align-items:center;gap:.72rem;margin-bottom:1rem;padding-bottom:.72rem;border-bottom:1px solid var(--border);">
+            <div style="width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,#FF4500,#8B0000);display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;font-family:var(--font-display);font-size:.68rem;">FF</div>
+            <div><div style="font-size:.86rem;font-weight:600;color:var(--text);">Free Fire</div><div style="font-size:.68rem;color:var(--text3);">Battle Royale · Garena</div></div>
+          </div>
+          <div class="order-row"><div class="order-row-label">Player ID</div><div class="order-row-val">4829013847</div></div>
+          <div class="order-row"><div class="order-row-label">Username</div><div class="order-row-val">ProGamer2077</div></div>
+          <div class="order-row"><div class="order-row-label">Package</div><div class="order-row-val">💎 520 Diamonds</div></div>
+          <div class="order-row"><div class="order-row-label">Payment</div><div class="order-row-val">eSewa</div></div>
+          <div class="order-row"><div class="order-row-label">Subtotal</div><div class="order-row-val">NPR 499</div></div>
+          <div class="order-row"><div class="order-row-label">Processing Fee</div><div class="order-row-val">NPR 0</div></div>
+          <div class="order-row order-row-total"><div class="order-row-label">TOTAL</div><div class="order-row-val">NPR 499</div></div>
+        </div>
+        <!-- Delivery note -->
+        <div style="background:rgba(0,255,136,.05);border:1px solid rgba(0,255,136,.15);border-radius:var(--radius2);padding:.72rem;margin-bottom:1rem;display:flex;gap:.58rem;align-items:flex-start;">
+          <div style="color:var(--green);flex-shrink:0;">⚡</div>
+          <div style="font-size:.73rem;color:var(--text2);line-height:1.5;">Diamonds will be added to your account <strong style="color:var(--green);">instantly</strong> after payment confirmation.</div>
+        </div>
+        <!-- Promo code -->
+        <div style="display:flex;gap:.5rem;margin-bottom:1rem;">
+          <input class="ph-input" type="text" placeholder="Promo code (optional)" style="flex:1;">
+          <button style="background:var(--bg3);color:var(--blue);border:1px solid rgba(0,212,255,.25);border-radius:var(--radius2);padding:0 .88rem;font-size:.73rem;font-weight:600;font-family:var(--font-body);cursor:pointer;white-space:nowrap;transition:all .2s;">APPLY</button>
+        </div>
+        <button class="ph-btn ph-btn-orange" onclick="showScreen('success')">CONFIRM & PAY →</button>
+      </div>
+    </div>
+  </div>
+  </div>
+</div>
+</div>
+
+
+<!-- ════════════════════════════════════
+     SCREEN 10 – SUCCESS
+════════════════════════════════════ -->
+<div class="screen" id="screen-success">
+<div class="preview-wrapper">
+  <div class="mobile-frame">
+    <div class="phone-notch"></div>
+    <div class="phone-content" style="background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;height:776px;padding:2rem;text-align:center;">
+      <!-- Animated check -->
+      <div style="position:relative;margin-bottom:1.5rem;">
+        <div class="success-circle">
+          <svg class="success-check" viewBox="0 0 48 48">
+            <path d="M14 24l8 8 14-16" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="success-ripple"></div>
+      </div>
+      <div style="font-family:var(--font-display);font-size:1.4rem;font-weight:700;color:var(--green);margin-bottom:.5rem;animation:fadeSlideIn .5s .6s ease both;">TOP-UP<br>SUCCESSFUL!</div>
+      <p style="font-size:.8rem;color:var(--text2);margin-bottom:2rem;max-width:260px;animation:fadeSlideIn .5s .7s ease both;">💎 520 Diamonds have been added to <strong style="color:var(--text);">ProGamer2077</strong></p>
+      <!-- Mini receipt -->
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1rem;width:100%;margin-bottom:1.5rem;text-align:left;animation:fadeSlideIn .5s .8s ease both;">
+        <div class="order-row"><div class="order-row-label">Order ID</div><div class="order-row-val" style="font-size:.73rem;">TA-2026-089321</div></div>
+        <div class="order-row"><div class="order-row-label">Amount Paid</div><div class="order-row-val">NPR 499</div></div>
+        <div class="order-row"><div class="order-row-label">Date</div><div class="order-row-val" style="font-size:.73rem;">Jun 11, 2026  09:41</div></div>
+        <div class="order-row" style="border:none;"><div class="order-row-label">Status</div><div><span class="ph-tag ph-tag-green">Completed</span></div></div>
+      </div>
+      <div style="width:100%;animation:fadeSlideIn .5s .9s ease both;">
+        <button class="ph-btn ph-btn-primary" style="margin-bottom:.75rem;" onclick="showScreen('home')">BACK TO HOME</button>
+        <button class="ph-btn ph-btn-ghost">DOWNLOAD RECEIPT</button>
+      </div>
+    </div>
+  </div>
+  </div>
+</div>
+</div>
+
+
+<!-- ════════════════════════════════════
+     SCREEN 11 – ORDER HISTORY
+════════════════════════════════════ -->
+<div class="screen" id="screen-history">
+<div class="preview-wrapper">
+  <div class="mobile-frame">
+    <div class="phone-notch"></div>
+    <div class="phone-content" style="background:var(--bg);">
+      <div class="ph-header">
+        <div class="ph-header-title">ORDER HISTORY</div>
+        <div style="width:32px;height:32px;background:var(--bg3);border-radius:8px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;">
+          <svg width="16" height="16" fill="none" stroke="var(--text2)" stroke-width="2" viewBox="0 0 24 24"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="14" y2="12"/><line x1="4" y1="18" x2="18" y2="18"/></svg>
+        </div>
+      </div>
+      <!-- Stats -->
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;padding:.72rem 1.25rem;">
+        <div style="background:var(--bg3);border-radius:var(--radius2);border:1px solid var(--border);padding:.58rem;text-align:center;">
+          <div style="font-family:var(--font-display);font-size:.98rem;font-weight:700;color:var(--blue);">24</div>
+          <div style="font-size:.6rem;color:var(--text3);">Total Orders</div>
+        </div>
+        <div style="background:var(--bg3);border-radius:var(--radius2);border:1px solid var(--border);padding:.58rem;text-align:center;">
+          <div style="font-family:var(--font-display);font-size:.98rem;font-weight:700;color:var(--orange);">23</div>
+          <div style="font-size:.6rem;color:var(--text3);">Completed</div>
+        </div>
+        <div style="background:var(--bg3);border-radius:var(--radius2);border:1px solid var(--border);padding:.58rem;text-align:center;">
+          <div style="font-family:var(--font-display);font-size:.88rem;font-weight:700;color:var(--green);">NPR 8.2k</div>
+          <div style="font-size:.6rem;color:var(--text3);">Total Spent</div>
+        </div>
+      </div>
+      <!-- Filter -->
+      <div style="display:flex;gap:.4rem;padding:0 1.25rem;margin-bottom:.72rem;overflow-x:auto;scrollbar-width:none;">
+        <span style="padding:.24rem .8rem;background:var(--orange);color:#fff;border-radius:20px;font-size:.66rem;font-weight:600;cursor:pointer;flex-shrink:0;">All</span>
+        <span style="padding:.24rem .8rem;background:var(--bg3);color:var(--text2);border-radius:20px;font-size:.66rem;border:1px solid var(--border);cursor:pointer;flex-shrink:0;">Free Fire</span>
+        <span style="padding:.24rem .8rem;background:var(--bg3);color:var(--text2);border-radius:20px;font-size:.66rem;border:1px solid var(--border);cursor:pointer;flex-shrink:0;">PUBG</span>
+        <span style="padding:.24rem .8rem;background:var(--bg3);color:var(--text2);border-radius:20px;font-size:.66rem;border:1px solid var(--border);cursor:pointer;flex-shrink:0;">MLBB</span>
+      </div>
+      <!-- History rows -->
+      <div style="padding:0 1.25rem;display:flex;flex-direction:column;gap:.52rem;">
+        <div style="background:var(--card);border-radius:var(--radius2);border:1px solid var(--border);padding:.72rem;display:flex;align-items:center;gap:.72rem;cursor:pointer;transition:all .2s;" onmouseover="this.style.borderColor='var(--border2)'" onmouseout="this.style.borderColor='var(--border)'">
+          <div style="width:38px;height:38px;border-radius:8px;background:linear-gradient(135deg,#FF4500,#8B0000);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.63rem;font-weight:700;color:#fff;font-family:var(--font-display);">FF</div>
+          <div style="flex:1;"><div style="font-size:.78rem;font-weight:600;color:var(--text);">💎 520 Diamonds</div><div style="font-size:.63rem;color:var(--text3);">Jun 11, 2026 · #TA-089321</div></div>
+          <div style="text-align:right;"><div style="font-size:.78rem;color:var(--orange);font-weight:600;">NPR 499</div><span class="ph-tag ph-tag-green" style="margin-top:2px;display:block;">Done</span></div>
+        </div>
+        <div style="background:var(--card);border-radius:var(--radius2);border:1px solid var(--border);padding:.72rem;display:flex;align-items:center;gap:.72rem;cursor:pointer;transition:all .2s;" onmouseover="this.style.borderColor='var(--border2)'" onmouseout="this.style.borderColor='var(--border)'">
+          <div style="width:38px;height:38px;border-radius:8px;background:linear-gradient(135deg,#1a3a6b,#0d1f3c);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.63rem;font-weight:700;color:#fff;font-family:var(--font-display);">PUBG</div>
+          <div style="flex:1;"><div style="font-size:.78rem;font-weight:600;color:var(--text);">325 UC</div><div style="font-size:.63rem;color:var(--text3);">Jun 8, 2026 · #TA-089105</div></div>
+          <div style="text-align:right;"><div style="font-size:.78rem;color:var(--orange);font-weight:600;">NPR 399</div><span class="ph-tag ph-tag-green" style="margin-top:2px;display:block;">Done</span></div>
+        </div>
+        <div style="background:var(--card);border-radius:var(--radius2);border:1px solid var(--border);padding:.72rem;display:flex;align-items:center;gap:.72rem;cursor:pointer;transition:all .2s;" onmouseover="this.style.borderColor='var(--border2)'" onmouseout="this.style.borderColor='var(--border)'">
+          <div style="width:38px;height:38px;border-radius:8px;background:linear-gradient(135deg,#4a1080,#200040);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.63rem;font-weight:700;color:#fff;font-family:var(--font-display);">ML</div>
+          <div style="flex:1;"><div style="font-size:.78rem;font-weight:600;color:var(--text);">💎 300 Diamonds</div><div style="font-size:.63rem;color:var(--text3);">Jun 5, 2026 · #TA-088976</div></div>
+          <div style="text-align:right;"><div style="font-size:.78rem;color:var(--orange);font-weight:600;">NPR 299</div><span class="ph-tag ph-tag-green" style="margin-top:2px;display:block;">Done</span></div>
+        </div>
+        <div style="background:var(--card);border-radius:var(--radius2);border:1px solid rgba(255,68,68,.18);padding:.72rem;display:flex;align-items:center;gap:.72rem;cursor:pointer;transition:all .2s;">
+          <div style="width:38px;height:38px;border-radius:8px;background:linear-gradient(135deg,#FF4500,#8B0000);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.63rem;font-weight:700;color:#fff;font-family:var(--font-display);">FF</div>
+          <div style="flex:1;"><div style="font-size:.78rem;font-weight:600;color:var(--text);">💎 100 Diamonds</div><div style="font-size:.63rem;color:var(--text3);">Jun 1, 2026 · #TA-088602</div></div>
+          <div style="text-align:right;"><div style="font-size:.78rem;color:var(--text2);font-weight:600;">NPR 99</div><span class="ph-tag ph-tag-red" style="margin-top:2px;display:block;">Failed</span></div>
+        </div>
+      </div>
+      <div style="height:1rem;"></div>
+    </div>
+  </div>
+  </div>
+</div>
+</div>
+
+
+<!-- ════════════════════════════════════
+     SCREEN 12 – PROFILE
+════════════════════════════════════ -->
+<div class="screen" id="screen-profile">
+<div class="preview-wrapper">
+  <div class="mobile-frame">
+    <div class="phone-notch"></div>
+    <div class="phone-content" style="background:var(--bg);">
+      <!-- Profile header -->
+      <div style="padding:1.5rem 1.25rem 1rem;text-align:center;border-bottom:1px solid var(--border);">
+        <div class="avatar" style="width:72px;height:72px;font-size:1.6rem;margin:0 auto .72rem;animation:pulse-glow 3s ease-in-out infinite;">P</div>
+        <div style="font-family:var(--font-display);font-size:.98rem;font-weight:700;color:var(--text);">PLAYER01</div>
+        <div style="font-size:.73rem;color:var(--text3);margin-top:.2rem;">player01@email.com</div>
+        <div style="display:flex;justify-content:center;gap:1.5rem;margin-top:1rem;">
+          <div style="text-align:center;"><div style="font-family:var(--font-display);font-size:.98rem;color:var(--blue);font-weight:700;">24</div><div style="font-size:.6rem;color:var(--text3);">Orders</div></div>
+          <div style="width:1px;background:var(--border);"></div>
+          <div style="text-align:center;"><div style="font-family:var(--font-display);font-size:.98rem;color:var(--orange);font-weight:700;">NPR 8.2k</div><div style="font-size:.6rem;color:var(--text3);">Spent</div></div>
+          <div style="width:1px;background:var(--border);"></div>
+          <div style="text-align:center;"><div style="font-family:var(--font-display);font-size:.98rem;color:var(--purple);font-weight:700;">Gold</div><div style="font-size:.6rem;color:var(--text3);">Tier</div></div>
+        </div>
+      </div>
+      <!-- Menu -->
+      <div style="padding:.72rem 1.25rem;display:flex;flex-direction:column;gap:.4rem;">
+        <div style="background:var(--card);border-radius:var(--radius2);border:1px solid var(--border);">
+          <div style="padding:.82rem;display:flex;align-items:center;gap:.72rem;border-bottom:1px solid var(--border);cursor:pointer;transition:background .2s;" onmouseover="this.style.background='var(--bg3)'" onmouseout="this.style.background=''">
+            <div style="width:34px;height:34px;background:rgba(0,212,255,.1);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem;">💳</div>
+            <div style="flex:1;font-size:.8rem;font-weight:500;color:var(--text);">Wallet &amp; Balance</div>
+            <svg width="16" height="16" fill="none" stroke="var(--text3)" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+          </div>
+          <div style="padding:.82rem;display:flex;align-items:center;gap:.72rem;border-bottom:1px solid var(--border);cursor:pointer;transition:background .2s;" onmouseover="this.style.background='var(--bg3)'" onmouseout="this.style.background=''">
+            <div style="width:34px;height:34px;background:rgba(139,92,246,.1);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem;">🎮</div>
+            <div style="flex:1;font-size:.8rem;font-weight:500;color:var(--text);">Saved Game Accounts</div>
+            <svg width="16" height="16" fill="none" stroke="var(--text3)" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+          </div>
+          <div style="padding:.82rem;display:flex;align-items:center;gap:.72rem;cursor:pointer;transition:background .2s;" onmouseover="this.style.background='var(--bg3)'" onmouseout="this.style.background=''">
+            <div style="width:34px;height:34px;background:rgba(255,215,0,.1);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem;">🎁</div>
+            <div style="flex:1;font-size:.8rem;font-weight:500;color:var(--text);">Referral &amp; Rewards</div>
+            <svg width="16" height="16" fill="none" stroke="var(--text3)" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+          </div>
+        </div>
+        <div style="background:var(--card);border-radius:var(--radius2);border:1px solid var(--border);">
+          <div style="padding:.82rem;display:flex;align-items:center;gap:.72rem;border-bottom:1px solid var(--border);cursor:pointer;transition:background .2s;" onmouseover="this.style.background='var(--bg3)'" onmouseout="this.style.background=''">
+            <div style="width:34px;height:34px;background:rgba(0,255,136,.1);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem;">🔔</div>
+            <div style="flex:1;font-size:.8rem;font-weight:500;color:var(--text);">Notifications</div>
+            <svg width="16" height="16" fill="none" stroke="var(--text3)" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+          </div>
+          <div style="padding:.82rem;display:flex;align-items:center;gap:.72rem;cursor:pointer;transition:background .2s;" onmouseover="this.style.background='var(--bg3)'" onmouseout="this.style.background=''">
+            <div style="width:34px;height:34px;background:rgba(255,68,68,.1);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem;">🔒</div>
+            <div style="flex:1;font-size:.8rem;font-weight:500;color:var(--text);">Security &amp; Password</div>
+            <svg width="16" height="16" fill="none" stroke="var(--text3)" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+          </div>
+        </div>
+        <div style="background:var(--card);border-radius:var(--radius2);border:1px solid var(--border);padding:.82rem;display:flex;align-items:center;gap:.72rem;cursor:pointer;transition:background .2s;" onclick="showScreen('login')" onmouseover="this.style.background='var(--bg3)'" onmouseout="this.style.background=''">
+          <div style="width:34px;height:34px;background:rgba(255,68,68,.08);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem;">🚪</div>
+          <div style="flex:1;font-size:.8rem;font-weight:500;color:var(--red);">Logout</div>
+        </div>
+      </div>
+      <div style="height:1rem;"></div>
+    </div>
+  </div>
+  </div>
+</div>
+</div>
+
+
+<!-- ════════════════════════════════════
+     FOOTER
+════════════════════════════════════ -->
+<footer style="background:var(--bg2);border-top:1px solid var(--border);padding:1.75rem;text-align:center;">
+  <div style="font-family:var(--font-display);font-size:.88rem;color:var(--blue);margin-bottom:.5rem;animation:neonFlicker 10s infinite;">TopUp<span style="color:var(--orange);">Arena</span> — App Template</div>
+  <p style="font-size:.73rem;color:var(--text3);">12 screens · Mobile-first · Responsive · Animated · Free Fire · PUBG · MLBB · CoC · Clash Royale · CoD</p>
+  <p style="font-size:.68rem;color:var(--text3);margin-top:.4rem;">Fonts: Orbitron + Inter (Google Fonts)</p>
+</footer>
+
+
+<script src="js/script.js"></script>
+</body>
+</html>
